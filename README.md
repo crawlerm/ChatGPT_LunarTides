@@ -9,7 +9,7 @@ ChatGPT_LunarTides is a Next.js app for managing tidal diagram objects stored in
 - SQL migration for the generalized `LunarTidesSim` and `Colours` tables
 - TypeScript schema contracts for the generalized renderer model
 - Renderer specification describing anchor resolution, visibility, and primitive generation
-- Live diagram preview with Earth, Sun, Moon, bulges, and InfoPanel
+- Live tidal diagram preview with Earth, Sun, Moon, bulges, moon phase, and derived axis geometry
 - Vitest coverage for API routes and the object dashboard UI
 
 ## Local setup
@@ -43,6 +43,15 @@ ChatGPT_LunarTides is a Next.js app for managing tidal diagram objects stored in
 - `NEXT_PUBLIC_SUPABASE_URL`: your Supabase project URL
 - `SUPABASE_SERVICE_ROLE_KEY`: service role key used by the server-side CRUD routes
 
+## Deployment
+
+Deploy by pushing this repo to GitHub, importing it into Vercel, and adding these environment variables in the Vercel project settings:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+
+The app is intended to run as its own deployed Next.js site. For WordPress integration, embed the deployed URL with an `iframe` rather than trying to paste the app in as a front-end script, because the CRUD routes use a server-side Supabase service key.
+
 ## Scripts
 
 - `npm run dev`: start the local Next.js app
@@ -53,8 +62,8 @@ ChatGPT_LunarTides is a Next.js app for managing tidal diagram objects stored in
 ## Notes
 
 - The generalized schema uses the current field names from `LunarTidesSim`, including `Name`, `Anchor`, `InitialRotation`, `RotationRate`, `Colour`, `FillStyle`, and `StrokeStyle`.
-- The default seed rows are `Earth`, `Sun`, `Moon`, `InfoPanel`, `SunBulge`, `MoonBulge`, and `CombinedBulge`.
+- The default seed rows include `Earth`, `Sun`, `Moon`, `MoonPhasePanel`, `SunBulge`, `MoonBulge`, `CombinedBulge`, and `CBulgeMaxisLine`.
 - The legacy `ChatGPT_LunarTides` table is no longer part of the active setup and can be removed from existing Supabase projects.
 - The generalized schema contracts live in [lib/lunartides-schema.ts](/Users/robertcrawley/Library/CloudStorage/OneDrive-Personal/Projects/ChatGPT_LunarTides/lib/lunartides-schema.ts).
 - The renderer contract lives in [docs/lunartides-renderer-spec.md](/Users/robertcrawley/Library/CloudStorage/OneDrive-Personal/Projects/ChatGPT_LunarTides/docs/lunartides-renderer-spec.md).
-- Deploy by pushing this repo to GitHub, importing it into Vercel, and adding the two Supabase environment variables in the Vercel project settings.
+- The Display Mode layout has been tuned for iframe embedding, with a compact controls bar directly above the diagram.

@@ -27,6 +27,13 @@ This note captures the key decisions, fixes, and feature work completed during t
 - Added a `Dismiss` button to close the popup and return to Display Mode.
 - Moved the four status boxes from the main display into the `About` popup.
 - Reworked CRUD mode so the object editor is the main workspace and the summary/preview sit to the side.
+- Added a compact WordPress-friendly display layout pass:
+  - removed the separate title box from Display Mode
+  - folded `CRUD mode` and `About` into the Master Controls bar
+  - reduced Master Controls text size
+  - arranged the controls horizontally
+  - positioned Master Controls directly above the diagram for embed use
+- Tuned the Display Mode layout so the canvas stands more cleanly on its own without extra header chrome.
 
 ## Canvas and master rotation
 
@@ -75,6 +82,33 @@ This note captures the key decisions, fixes, and feature work completed during t
 - Dragging either object updates `MasterRotation`.
 - The solved rotation is based on the dragged object’s own `RotationRate`.
 - Added nearest-wrap logic so dragging stays close to the current master rotation rather than jumping across equivalent cycles.
+- Moved the drag instruction into the Master Controls area rather than the display canvas panel.
+
+## Derived axis line
+
+- Added `CBulgeMaxisLine` as a new derived display line.
+- `CBulgeMaxisLine` is centered on Earth.
+- Its angle follows the live `CombinedBulge` major axis.
+- Its initial schema row uses:
+  - `Shape = Line`
+  - `Dim1 = 400`
+  - `Colour = Blue`
+- Added supporting renderer logic and seed data so future setups include the row.
+
+## Deployment and embedding
+
+- Prepared the app for Vercel deployment as a standalone Next.js app.
+- Confirmed the secure deployment model is:
+  - host the Next.js app separately
+  - keep the Supabase service-role key on the server
+  - embed the deployed app into WordPress with an `iframe`
+- Deployed the project to Vercel.
+- Added environment variables in Vercel:
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `SUPABASE_SERVICE_ROLE_KEY`
+- Confirmed the deployed app can be embedded in WordPress.
+- Confirmed the current live embed target is:
+  - `https://chat-gpt-lunar-tides-qvwj.vercel.app/`
 
 ## Verification completed during the chat
 
@@ -98,8 +132,11 @@ This note captures the key decisions, fixes, and feature work completed during t
 - `tests/tide-diagram.test.tsx`
 - `tests/moon-phase.test.ts`
 - `tests/object-dashboard.test.tsx`
+- `app/globals.css`
 
 ## Notes
 
 - Supabase server keys were pasted into chat during setup troubleshooting and should be rotated if that has not already been done.
 - The live scene is data-driven from Supabase, so database rows can override local seed defaults after the page loads.
+- The project is now connected to GitHub and deployed through Vercel.
+- The current WordPress integration path is iframe embedding rather than script injection.
