@@ -1,0 +1,8 @@
+.next
+node_modules
+coverage
+.DS_Store
+.codex
+.env
+.env.local
+npm-debug.log*

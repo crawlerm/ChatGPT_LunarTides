@@ -1,0 +1,19 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="ocean" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 84) rotate(42) scale(180)">
+      <stop offset="0%" stop-color="#7ED7FF"/>
+      <stop offset="55%" stop-color="#2575FF"/>
+      <stop offset="100%" stop-color="#0B235B"/>
+    </radialGradient>
+    <radialGradient id="ice" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 124) rotate(90) scale(92)">
+      <stop offset="0%" stop-color="#F8FDFF"/>
+      <stop offset="100%" stop-color="#B5E7FF" stop-opacity="0.12"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="url(#ocean)"/>
+  <path d="M146 34C164 42 176 56 182 74C194 82 202 94 204 112C193 110 181 115 176 126C166 124 152 126 144 136C132 130 120 129 109 132C104 120 92 112 78 110C82 95 90 82 103 72C110 53 124 40 146 34Z" fill="#4AD39E" fill-opacity="0.92"/>
+  <path d="M76 126C92 122 110 129 120 142C130 140 143 142 154 150C154 166 147 180 133 190C116 196 100 192 84 180C76 166 72 148 76 126Z" fill="#67E0B2" fill-opacity="0.88"/>
+  <path d="M159 92C171 91 182 97 190 109C186 120 178 128 165 132C158 125 151 117 149 106C151 101 154 96 159 92Z" fill="#3BC892" fill-opacity="0.84"/>
+  <circle cx="128" cy="128" r="56" fill="url(#ice)" opacity="0.72"/>
+  <circle cx="128" cy="128" r="120" stroke="rgba(255,255,255,0.22)" stroke-width="4"/>
+</svg>
