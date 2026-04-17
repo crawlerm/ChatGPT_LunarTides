@@ -253,9 +253,23 @@ export function ObjectDashboard() {
 
   const controlsPanel = (
     <section className="controls card">
-      <div className="section-heading">
-        <p className="eyebrow">Master Controls</p>
-        <h2>Time and rotation</h2>
+      <div className="controls__topbar">
+        <div>
+          <p className="eyebrow">Master Controls</p>
+          <h2 className="controls__title">Time and rotation</h2>
+        </div>
+        <div className="controls__actions">
+          <button
+            type="button"
+            className="button hero__mode-toggle"
+            onClick={() => setMode((current) => (current === "display" ? "crud" : "display"))}
+          >
+            {mode === "crud" ? "Display Mode" : "CRUD mode"}
+          </button>
+          <button type="button" className="button button--ghost" onClick={() => setIsAboutOpen(true)}>
+            About
+          </button>
+        </div>
       </div>
       <p className="controls__note">Drag Sun or Moon to adjust rotation.</p>
       <div className="controls__grid">
@@ -296,35 +310,9 @@ export function ObjectDashboard() {
       <div className="shell__backdrop shell__backdrop--one" />
       <div className="shell__backdrop shell__backdrop--two" />
 
-      <section className="hero card">
-        <div className="hero__topbar">
-          <div className="hero__identity">
-            <p className="eyebrow">LunarTidesSim</p>
-            <h1>Simplified Tidal System - Priming and Lagging</h1>
-            <p className="hero__description">
-              Live rotation controls, direct solar and lunar dragging, and a separate CRUD workspace for object editing.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="button hero__mode-toggle"
-            onClick={() => setMode((current) => (current === "display" ? "crud" : "display"))}
-          >
-            {mode === "crud" ? "Display Mode" : "CRUD mode"}
-          </button>
-          {mode === "display" ? (
-            <button type="button" className="button button--ghost" onClick={() => setIsAboutOpen(true)}>
-              About
-            </button>
-          ) : null}
-        </div>
-        {mode === "crud" ? (
-          <HeroMeta mode={mode} masterRotation={masterRotation} dateTime={dateTime} status={status} />
-        ) : null}
-      </section>
-
       {mode === "display" ? (
         <div className="workspace workspace--display">
+          {controlsPanel}
           <TideDiagram
             objects={mergedObjects}
             colours={colours}
@@ -332,7 +320,6 @@ export function ObjectDashboard() {
             mode="display"
             onMasterRotationChange={handleMasterRotationChange}
           />
-          {controlsPanel}
         </div>
       ) : (
         <div className="workspace workspace--crud">
